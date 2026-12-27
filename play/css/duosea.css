@@ -1,0 +1,45 @@
+/* Reserve a clear panorama above the real game controls on both layouts. */
+.duo-stage .stage,.duo .coop-voyage{--sea-h:clamp(144px,min(49svh,57vw),435px)}
+.duo-stage .stage .gp-mini[data-game=duo-sea],.coop-voyage .gp-mini[data-game=duo-sea]{inset:0 0 auto;height:var(--sea-h)}
+.duo-stage .stage.gp-playing{width:100%!important;height:auto!important;padding-top:var(--sea-h);background:#071b30}
+.duo-stage .stage.gp-playing :is(.stage-bg,.stage-amb,.fleet,.sea-front,.big-wave),
+.coop-voyage.gp-playing :is(.coop-sea,.coop-barge,.big-wave){display:none}
+.duo-stage .stage.gp-playing .voyage,.duo .coop-voyage.gp-playing .coop-pane{position:relative;inset:auto;height:auto;background:none}
+.duo .coop-voyage.gp-playing{padding:0;gap:0;grid-template-columns:repeat(2,minmax(0,1fr));background:#081930}
+.duo .coop-voyage.gp-playing .coop-pane{
+  min-width:0;padding-top:var(--sea-h);border-radius:0;border:0;display:flex;flex-direction:column;
+  color:#fff;box-shadow:inset 0 4px var(--pc)
+}
+.duo .coop-voyage.gp-playing .coop-pane.p1{border-left:2px solid #fff8}
+.duo .gp-playing .voyage-hud{
+  position:relative;inset:auto;flex:1;display:grid;grid-template-columns:auto 1fr auto;
+  align-content:start;gap:8px 12px;padding:12px 16px;border-radius:0;border-top:2px solid #ffffff36;
+  background:linear-gradient(#142f4c,#081629);color:#fff
+}
+.duo .gp-playing .voyage-hud .game-msg{grid-column:1/3;min-height:1.45em;font-size:15px;line-height:1.4}
+.duo .gp-playing .voyage-hud .bar{min-width:0;width:100%}
+.duo .gp-playing .p1 .voyage-hud .bar i{background:linear-gradient(90deg,#5da6ed,#c4f3ff)}
+.duo .gp-playing .voyage-hud .hatch{grid-column:3;grid-row:1/3;margin:0;touch-action:manipulation}
+.duo .gp-playing .voyage[data-phase=warning] .voyage-hud{background:linear-gradient(#812f29,#381a24);border-color:#ffbc59}
+.duo .gp-playing .voyage:is(.closed,.arrived) .voyage-hud{background:linear-gradient(#216357,#092a39);border-color:#70edba}
+.duo .gp-playing .voyage.arrived .hatch{visibility:hidden}
+@media(max-width:900px){
+ .duo .gp-playing .coop-pane .voyage-hud{grid-template-columns:1fr;padding:8px;gap:7px}
+ .duo .gp-playing .coop-pane .voyage-hud :is(.game-msg,.hatch){grid-area:auto}
+ .duo .gp-playing .coop-pane .voyage-hud .hatch{width:100%;padding:9px 5px}
+ .duo .gp-playing .coop-pane .game-msg{font-size:13px;min-height:3em}
+ .duo .gp-playing .coop-pane .duo-tag{font-size:12px;line-height:1.28;padding:5px 7px;min-width:0;word-break:keep-all;flex-wrap:wrap;gap:4px}
+}
+@media(max-width:500px){
+ .duo-stage .stage{--sea-h:min(47svh,87vw)}
+ .duo-stage .gp-playing .voyage-hud{padding:10px;gap:7px;font-size:14px}
+ .duo-stage .gp-playing .voyage-hud .hatch{padding:8px 11px}
+ .duo-stage .gp-playing .voyage-hud .game-msg{font-size:13px}
+}
+@media(max-height:500px){
+ .duo .coop-voyage,.duo-stage .stage{--sea-h:clamp(111px,39svh,192px)}
+ .duo .gp-playing .coop-pane .voyage-hud{grid-template-columns:1fr auto;align-items:center}
+ .duo .gp-playing .coop-pane .voyage-hud .hatch{grid-area:1/2;padding:6px 12px}
+}
+.duo .gp-playing .voyage.hit{animation:none}
+.duo .gp-playing .voyage.hit .voyage-hud{border-color:#f47b65;background:#49232d}

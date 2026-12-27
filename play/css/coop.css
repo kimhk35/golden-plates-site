@@ -1,0 +1,16 @@
+.coop-ground.gp-playing .coop-tent::before {
+  background:transparent;
+  border-color:var(--pc);
+  box-shadow:0 0 0 1px #fff5cdad;
+}
+.coop-ground.gp-playing .tent-no {box-shadow:0 1px 4px #36241388}
+.coop-ground.gp-playing .coop-tent.p0 .tent-no {color:#291e11;background:#ffd875}
+.coop-ground.gp-playing .coop-tent.p1 .tent-no {background:#305eaa}
+.gp-relay {position:relative;width:min(100%,500px);height:clamp(84px,16vh,148px);overflow:hidden;border-radius:16px}
+.gp-relay:empty {display:none}
+.gp-relay.gp-playing {background:radial-gradient(ellipse at 50% 85%,#96704a70,transparent 68%),linear-gradient(145deg,#2b5064,#112539);box-shadow:inset 0 0 0 1px #ceaa65}
+@media (max-height:525px) {
+  .gp-relay {height:70px}
+  .relay.duo-play {margin-top:4px}
+  .relay .dlg-body {gap:5px}
+}

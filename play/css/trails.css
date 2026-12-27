@@ -1,0 +1,20 @@
+/* Keep the original focusable controls and scrolling stage. Only the painted
+   layer is replaced after the first successful WebGL frame. */
+.stage.gp-playing:has(>.gp-mini[data-game]:is([data-game=hidden],[data-game=stealth],[data-game=timing])) :is(.stage-bg,.stage-amb,.player,.actor.guard,.lantern-cone){visibility:hidden}
+.stage.gp-playing .spot:is(.stone,.hide-spot,.new-star){
+  background:none;box-shadow:none;border:0;opacity:1;animation:none;touch-action:manipulation
+}
+.stage.gp-playing .spot.hide-spot::after{content:none}
+.stage.gp-playing .spot.hide-spot{width:clamp(46px,7vw,76px);height:clamp(46px,7vw,76px)}
+.stage.gp-playing .spot.stone.found{pointer-events:none}
+.stage.gp-playing .spot:is(.reveal,:focus-visible){outline:3px solid #fff3a6;outline-offset:2px;box-shadow:0 0 19px #ffb529}
+.stage.gp-playing .spot.new-star .spot-label{white-space:normal;min-width:62px}
+.stage.gp-playing:has(>.voyage:is(.theme-arrows,.theme-prayer)){max-width:100%}
+.stage.gp-playing .voyage:is(.theme-arrows,.theme-prayer)>:is(.fleet,.big-wave){display:none}
+.stage.gp-playing .voyage:is(.theme-arrows,.theme-prayer) .voyage-hud{gap:6px;bottom:3%;padding:8px 12px;background:#07132ad9;border:1px solid #ffd57966}
+.stage.gp-playing .voyage:is(.theme-arrows,.theme-prayer) .game-msg{margin:0;font-size:clamp(13px,2vw,17px)}
+.stage.gp-playing .voyage:is(.theme-arrows,.theme-prayer)[data-phase=warning] .voyage-hud{border-color:#ffe6a1;background:#4e221aed}
+@media(max-height:530px),(max-width:550px){
+ .stage.gp-playing .voyage:is(.theme-arrows,.theme-prayer) .voyage-hud{gap:4px;padding:5px 8px;bottom:2%}
+ .stage.gp-playing .voyage:is(.theme-arrows,.theme-prayer) .hatch{min-height:40px;padding:6px 12px}
+}

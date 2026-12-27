@@ -1,0 +1,87 @@
+/* Dialogue and quest controls share one frame. Keep choices in the reading
+   order below the canvas so enlarged text never covers a performer's face. */
+body[data-screen=quest]{
+  background:radial-gradient(ellipse at 56% -15%,#244556 0,#102233 51%,#0a1623 94%);
+  background-attachment:fixed;
+}
+[data-screen=quest] .top-glow{display:none}
+[data-screen=quest] .masthead{min-height:64px;border-bottom:1px solid #e8c2813d;flex-wrap:nowrap}
+[data-screen=quest] .masthead .brand{color:#f4dfa9}
+[data-screen=quest] :is(.masthead .tiny-status,.masthead .eyebrow,.footer){color:#b0c3ce}
+[data-screen=quest] :is(.masthead,.quest-head) .ghost-button{color:#f3e9cf}
+[data-screen=quest] .masthead .brand-seal{border:1px solid #efcc865e}
+[data-screen=quest] .quest-head{align-items:center;color:#fff7e1;padding:14px 0 5px}
+[data-screen=quest] .quest-head .overline{color:#efc884}
+[data-screen=quest] .quest-head h1{font-family:'Noto Serif KR',Georgia,serif}
+[data-screen=quest] .quest-bar{color:#ebd9ae;background:#102333ed;border-radius:10px;padding:4px 9px;min-height:38px}
+[data-screen=quest] .quest-bar :is(.quest-goal,.ghost-button){color:inherit}
+[data-screen=quest] .quest-bar .assist-button{background:#1c3442;color:#ffe2a5}
+[data-screen=quest] .stage-wrap{box-shadow:0 0 0 1px #dbb37270,0 12px 32px #020d1996}
+.quest-area.gp-acting.gp-live .story-actor{visibility:hidden;animation:none}
+.quest-area.story-on.gp-live :is(.gp-orbit-hint,.gp-recenter){display:none}
+.quest-area.story-on.gp-live .story{overflow:visible}
+.quest-area.story-on.gp-live .story-shade{border-radius:16px;background:linear-gradient(0deg,#081321d6 0%,transparent 33%);box-shadow:inset 0 0 45px #06132138}
+.quest-area.story-on.gp-live .story-cap{
+  text-align:left;text-shadow:none;cursor:pointer;
+  border-radius:14px;border:1px solid #ebc78780;
+  background:linear-gradient(115deg,#192f3afc,#0f1d2ffa);
+  color:#fff7e2;box-shadow:inset 0 0 0 4px #08151d55,0 14px 28px #020b1644;
+  padding:13px 22px 16px;word-break:keep-all;overflow-wrap:anywhere;
+}
+.quest-area .story-name{font-size:15px;font-weight:750;color:#ffd487;letter-spacing:.035em}
+.quest-area .story-name:before{content:'✧';margin-right:8px}
+.quest-area .story-text{font-size:clamp(15px,1.55vw,19px);line-height:1.64}
+/* Keep the touch target beneath the line. Never put an answer at the edge of a wide scene. */
+.quest-area .story-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.quest-area .story-replay{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;
+  margin:-5px 0;border-radius:12px;background:#8fbed011;border:1px solid #95c4d144;color:#c4e2ed;
+  font:inherit;font-size:13px;cursor:pointer}
+.quest-area .story-replay span{font-size:20px}
+.quest-area .story-cap .story-next{position:static;display:flex;align-items:center;justify-content:center;gap:12px;
+  margin:12px auto 0;min-height:49px;width:min(100%,480px);height:auto;padding:9px 14px;
+  border:1px solid #ffeab5;border-radius:12px;box-shadow:inset 0 1px #fff9,0 3px #926039;
+  font:inherit;font-weight:800;background:linear-gradient(160deg,#ffeaba,#e8be72);color:#261d0f}
+.quest-area .story-next span{font-size:23px;line-height:1;transform:translateY(-4px)}
+.quest-area .story-cap .story-next:hover{filter:brightness(1.07)}
+.quest-area .story-extra:empty{display:none}
+.quest-area .story-extra:not(:empty){display:grid;grid-template-columns:minmax(0,1fr);
+  gap:8px;margin:9px auto 0;width:min(100%,640px)}
+.quest-area .story-extra .dlg-ask{font-weight:700;letter-spacing:.02em}
+.quest-area .story-extra .dlg-option{display:flex;align-items:center;justify-content:flex-start;gap:12px;
+  width:100%;min-height:52px;line-height:1.45;padding:9px 13px;white-space:normal;
+  background:linear-gradient(100deg,#294758,#1a3142);color:#fff3d4;border:1px solid #d2b87888}
+.quest-area .story-extra .choice-key{display:grid;place-items:center;flex:0 0 28px;height:28px;
+  border-radius:50%;font-size:.9em;border:1px solid #edc17e88;color:#ffe1a4;background:#0f2131}
+.quest-area .story-extra .dlg-option:is(:hover,:focus-visible){background:#ffe1a4;color:#151e27}
+.quest-area .story-cap button:focus-visible{outline:3px solid #95ecf3;outline-offset:2px}
+.quest-area .story-cap:has(.dlg-option){cursor:default}
+.quest-area.story-on:not(.gp-live) .story-cap{padding:10px 14px 14px;max-height:95%;overflow:auto}
+@media(min-width:701px){
+ .quest-area.story-on.gp-live .story-heading,.quest-area.story-on.gp-live .story-text{
+  width:min(100%,640px);margin-inline:auto}
+}
+@media(min-width:701px){
+ .quest-area.gp-live.story-on{padding-bottom:0}
+ .quest-area.gp-live.story-on .story{display:contents}
+ .quest-area.gp-live.story-on .story-shade{pointer-events:none}
+ .quest-area.gp-live.story-on .story-cap{position:relative;translate:0;left:0;bottom:auto;transform:none;width:100%;margin-top:10px;z-index:18}
+ .quest-area.gp-live.story-on .story-actors{cursor:pointer;pointer-events:auto;touch-action:none}
+ .quest-area.gp-live.story-on .stage.gp-3d{height:clamp(320px,55svh,690px)!important}
+}
+@media(max-width:700px){
+ [data-screen=quest] .masthead{min-height:53px}
+ [data-screen=quest] .masthead :is(.eyebrow,.brand-seal,.tiny-status){display:none}
+ [data-screen=quest] .masthead .brand strong{font-size:17px}
+ [data-screen=quest] .masthead .head-actions{gap:0;flex-wrap:nowrap}
+ [data-screen=quest] .quest-head{padding-top:8px}
+ [data-screen=quest] .quest-head .ghost-button{padding:6px;font-size:13px}
+ [data-screen=quest] .quest-head-actions{gap:0}
+ .quest-area.story-on.gp-live .story-cap{padding:10px 14px 14px;width:auto;position:relative;inset:auto;margin-top:10px;z-index:18}
+ .quest-area.story-on.gp-live .stage.gp-3d{height:clamp(225px,min(116vw,100svh - 314px),508px)!important;min-height:0}
+ .quest-area.story-on.gp-live .story{display:contents}
+ .quest-area.story-on.gp-live .story-actors{pointer-events:auto;z-index:7}
+ .quest-area.story-on.gp-live .story-shade{pointer-events:none}
+ [data-screen=quest]:has(.story-on) .footer{padding-bottom:20px}
+}
+[data-screen=quest]:has(.story-on) .quest-bar:has(.quest-goal:empty){display:none}
+[data-screen=quest] .footer{border-color:#edce932b}

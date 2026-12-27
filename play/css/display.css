@@ -1,0 +1,18 @@
+.gp-route-bar{display:flex;align-items:stretch;justify-content:center;gap:9px;flex-wrap:wrap;margin:10px auto 14px;max-width:670px;width:100%}
+.foyer-content .gp-route-bar{margin:0 0 6px;max-width:none}
+.gp-route-bar .gp-display{display:flex;align-items:stretch;border:1px solid #b3c8d45c;background:#091725f2;padding:3px;border-radius:13px;gap:3px;flex:1.3 0 auto}
+.gp-route-bar .gp-display button{flex:1;min-height:43px;min-width:66px;color:#e2e8e9;font:inherit;font-weight:700;font-size:14px;background:transparent;border:0;border-radius:9px;white-space:nowrap;cursor:pointer}
+.gp-route-bar .gp-display button[aria-pressed=true]{background:#355569;color:#ffdf9a;box-shadow:inset 0 0 0 1px #daaf6299}
+.gp-route-bar>button{flex:1 0 auto;max-width:none;min-height:46px;border:1px solid #d5b26e8c;background:#112832;color:#ffe1a3;border-radius:12px;font:inherit;font-size:14px;font-weight:750;cursor:pointer}
+.gp-route-bar button:focus-visible{outline:3px solid #76dbe9;outline-offset:2px}
+.gp-route-bar button:hover{filter:brightness(1.17)}
+.gp-atlas .atlas-stage .atlas-art{display:none}
+.cutscene.cut-has-model,.bed.bed-speaking.gp-acting,.thread-visual:has(.gp-ready),.gp-atlas .atlas-stage{background:radial-gradient(ellipse at 50% 36%,#20455b 0%,#0e2236 50%,#040b16 90%)}
+.cutscene.cut-has-model .cut-shot,.bed.bed-speaking.gp-acting .bed-img,.thread-original:has(~ .thread-stage.gp-ready:not([hidden])){display:none!important}
+.cutscene.cut-has-model .cut-model.gp-host{background:transparent}
+.cutscene .cut-caption{pointer-events:none}
+.cutscene .cut-view-tools{z-index:5}
+.quest-area .story-heading{margin-bottom:5px}
+.quest-area .story-replay{margin-block:-3px}
+@media(hover:none){.quest-area .story-extra .dlg-option:hover:not(:focus-visible){color:#fff3d4;background:#203848}}
+@media(max-width:370px){.gp-route-bar{gap:6px}.gp-route-bar>button{font-size:13px;padding-inline:6px}.gp-route-bar .gp-display button{font-size:13px;min-width:60px;padding-inline:6px}}

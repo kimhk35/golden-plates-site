@@ -1,0 +1,83 @@
+.thread-open{display:inline-flex;align-items:center;gap:10px;padding:8px 12px;min-height:55px;border:1px solid #e3bc78a6;border-radius:14px;background:linear-gradient(150deg,#1c5159,#133b42 65%,#122c37);color:#fcf2d6;text-align:left;font-weight:750;box-shadow:0 3px 0 #071925;font-size:14px;line-height:1.36}
+.thread-open small{display:block;font-size:12px;margin-top:2px;color:#dbe4de;font-weight:500}
+.thread-open i{font:26px/1 Georgia;color:#ffdc93}
+.thread-open strong{font-size:12px;font-variant-numeric:tabular-nums;color:#ffda8a;white-space:nowrap}
+.thread-open:hover{border-color:#ffde81;background:#20515d}
+.thread-entry{width:100%;display:flex;align-items:center;gap:8px;border:1px solid #cfb886;border-radius:10px;background:#f6efdc;padding:10px;color:#352c23;text-align:left;font-size:14px;font-weight:720;min-height:44px;line-height:1.35}
+.thread-note .thread-entry span{font-size:11px;color:#195254;font-weight:700;white-space:nowrap}
+.thread-note .thread-entry b{margin-left:auto;font:21px/1 Georgia}
+.thread-note{margin:8px 0;width:100%;max-width:100%}
+.thread-note p{margin:6px 0;text-align:left;line-height:1.6;font-size:14px}
+.thread-entry:hover{background:#f3e1b4}
+.thread-book{
+ width:min(950px,96vw);height:min(640px,94svh);max-width:none;max-height:none;overflow:hidden;padding:0;margin:auto;background:#101f2c;color:#ffefc9;
+ border:1px solid #e9c075;border-radius:24px;box-shadow:0 24px 115px #000a;
+}
+.thread-book::backdrop{background:#030c18cf;backdrop-filter:blur(6px)}
+.thread-book[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.thread-book header,.thread-book footer{display:flex;gap:14px;align-items:center;padding:14px 20px;background:#112636}
+.thread-book h2{margin:0;font-size:21px}
+.thread-creative{display:block;margin-top:4px;color:#cbdfdf;font-size:12px}
+.thread-progress{display:grid;gap:5px;text-align:right;margin-left:auto}
+.thread-count{font-size:14px;white-space:nowrap}
+.thread-progress progress{display:block;width:95px;height:7px;accent-color:#ebc169}
+.thread-book button,.thread-book select{font:inherit;line-height:1.4;border:1px solid #e2c78677;color:#ffeccc;background:#153347;border-radius:11px;min-height:42px;padding:8px 15px;font-size:14px;font-weight:670}
+.thread-book button:hover{border-color:#edad42}
+.thread-book .thread-close,.thread-book .thread-reset{width:42px;height:42px;min-height:0;line-height:1;padding:0;flex:none;font-size:22px}
+.thread-scenes{display:grid;grid-template-columns:46% 54%;min-height:0}
+.thread-vista{position:relative;min-width:0;min-height:0;overflow:hidden}
+.thread-stage,.thread-original{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thread-book .thread-reset{position:absolute;top:12px;right:12px;background:#102339dc}
+.thread-scribe{display:flex;gap:7px;align-items:center;position:absolute;left:12px;top:12px;padding:6px 12px 6px 7px;border-radius:16px;font-size:13px;font-weight:700;color:#fff2ce;background:#0b1b2ee3}
+.thread-scribe .gp-face{width:28px;height:28px}
+.thread-page{background:linear-gradient(102deg,#eddfba,#fff8e9 10%,#fff8e9 85%,#faefd7);color:#25231f;min-height:0;overflow:auto;padding:26px 28px 18px;overscroll-behavior:contain;word-break:keep-all;overflow-wrap:break-word}
+.thread-page h2{color:#1b3542;font-size:clamp(20px,2.1vw,29px);font-family:Georgia,'Noto Serif KR',serif}
+.thread-kicker{font-weight:750;color:#7b5723;margin:0 0 8px;font-size:13px;white-space:pre-wrap}
+.thread-opening{font-size:17px;line-height:1.83;margin:14px 0}
+.thread-choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.thread-page .thread-path{color:#1c4649;background:#fffcf3;border:1px solid #ae9564;box-shadow:0 2px 0 #ccbb95;line-height:1.45;font-weight:720;min-height:48px}
+.thread-page .thread-path[aria-pressed=true]{background:#165052;color:#fff4db;border-color:#205052;box-shadow:0 2px 0 #0a2d30}
+.thread-memory,.thread-ref{font-size:12px;display:block;color:#66583c;margin:10px 0}
+.thread-reply{margin-top:16px;border-left:3px solid #217482;padding:11px 16px;background:#ebe8d1;border-radius:0 12px 12px 0}
+.thread-reply b{font-size:13px;color:#175359}
+.thread-reply p{font-size:16px;margin:5px 0;line-height:1.65}
+.thread-reply small{font-size:13px;display:block}
+.thread-book select{flex:1;min-width:0;cursor:pointer;max-width:100%;text-overflow:ellipsis}
+.thread-book .thread-next{background:linear-gradient(#ffecb5,#ebb755);color:#2a1d07;font-weight:800}
+@media(max-width:700px){
+ .thread-open{font-size:13px;padding:6px 9px;gap:5px}
+ .thread-title i{display:none}
+ .title-actions:has(.thread-title){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+ .title-actions:has(.thread-title) .primary-button{grid-column:1/-1}
+ .title-actions .gp-main-create{padding:7px;gap:7px;overflow-wrap:anywhere}
+ .gp-main-create .gp-face{width:31px;height:31px}
+ .gp-main-create b{display:none}
+ .thread-title strong{margin-left:auto;font-size:11px}
+ .thread-book{height:96svh;border-radius:17px}
+ .thread-book header,.thread-book footer{padding:9px;gap:7px}
+ .thread-book select,.thread-book footer button{padding:7px;font-size:13px}
+ .thread-progress progress{width:50px}
+ .thread-book header h2{font-size:17px}
+ .thread-creative{font-size:11px}
+ .thread-page{padding:15px 17px}
+ .thread-page .thread-path{padding:8px}
+ .thread-opening{font-size:16px;margin:8px 0 13px;line-height:1.66}
+}
+@media(max-width:700px) and (orientation:portrait){
+ .thread-scenes{grid-template-columns:100%;grid-template-rows:clamp(135px,30svh,300px) minmax(0,1fr)}
+ .thread-scribe{left:7px;top:7px;font-size:12px}
+ .thread-book .thread-reset{top:6px;right:7px}
+}
+@media(max-height:460px){
+ .thread-creative,.thread-progress progress{display:none}
+ .thread-book header,.thread-book footer{padding:5px 12px}
+ .thread-page{padding:12px}
+}
+.thread-bridge{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:14px}
+.thread-bridge small{flex:1;line-height:1.45;margin:0}
+.thread-book .thread-related{background:#fffbf0;color:#21565b;border-color:#aa9c7e;font-size:12px;padding:8px 10px}
+.quest-card.thread-selected{box-shadow:0 0 0 3px #bd944c,0 14px 28px #1d394428}
+.quest-card.locked:has(.thread-entry){opacity:1}
+.quest-card.locked .quest-stars{opacity:.5}
+.quest-result:has(.thread-note){max-height:calc(100svh - 24px);overflow:auto;overscroll-behavior:contain}
+.quest-result:has(.thread-note) .result-actions{position:sticky;bottom:-22px;padding:12px 0;background:var(--card)}

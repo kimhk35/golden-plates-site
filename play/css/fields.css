@@ -1,0 +1,16 @@
+.gp-host.gp-mini{position:absolute;inset:0;pointer-events:none;touch-action:auto;cursor:default;background:transparent}
+.gp-mini .gp-model{pointer-events:none}
+.lia-dial.gp-playing{box-shadow:none;background:none}
+.lia-dial.gp-playing :is(.lia-ring,.lia-pin,.lia-needle){visibility:hidden}
+.lia-dial{width:clamp(132px,21vh,190px);height:clamp(132px,21vh,190px)}
+.lia-dial:not(.gp-playing){width:132px;height:132px}
+.temple-plan{position:relative}
+.temple-plan .tp-row{position:relative}
+.temple-plan.gp-playing .tp-slot.filled{background:transparent;border-color:transparent;box-shadow:none;color:transparent}
+.temple-plan.gp-playing .tp-slot.filled span{visibility:hidden}
+.signs-sky.gp-playing .sign-dot{color:transparent;text-shadow:none;filter:none;animation:none}
+.dlg-star{position:relative}
+.dlg-star.gp-playing{font-size:0}
+.verse-game .dlg-star.gp-playing{display:grid;width:100%;height:clamp(55px,11svh,108px);margin:0;background:radial-gradient(ellipse at 50% 50%,#395669,#102033);border-radius:12px}
+.verse-game .dlg-star:has(.gp-mini){display:grid}
+@media(max-height:500px){.verse-game .dlg-star.gp-playing{height:46px}}

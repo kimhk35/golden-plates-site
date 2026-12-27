@@ -1,0 +1,37 @@
+.share-village,.game-panel.memo .memo-plate{position:relative}
+.rod-field.gp-playing{background:linear-gradient(#0f223d,#9ebdd1 53%,#eed19f)}
+.rod-field.gp-playing :is(.rod-view,.rod-bar,.rod-who,.rod-mist){visibility:hidden}
+.rod-field.gp-playing .rod-jeer,.echo-field.gp-playing .echo-ring{z-index:2}
+.echo-field.gp-playing{height:clamp(125px,24vh,220px);overflow:hidden;background:#122032;border-radius:18px}
+.echo-field.gp-playing .echo-ring{pointer-events:none}
+.share-village.gp-playing .share-home{height:clamp(75px,12vh,112px);opacity:0}
+.share-village.gp-playing .share-good img{opacity:0}
+.share-village>.gp-host.gp-mini{z-index:1}
+.game-panel.memo .memo-plate.gp-playing{background:transparent;padding-right:39px;box-shadow:none}
+.game-panel.memo .memo-plate.gp-playing .memo-line{position:relative;z-index:1}
+.memo.built .memo-plate.gp-playing{filter:drop-shadow(0 0 10px #ffc353ac)}
+@media(max-width:640px){
+  .share-village.gp-playing .share-home{height:54px}
+  .rod-field.gp-playing{height:clamp(202px,min(44vh,72vw),380px)}
+}
+@media(max-width:410px){
+  .share-village.gp-playing .share-house{grid-template-columns:44px 1fr auto;padding:5px 4px;column-gap:4px}
+  .share-village.gp-playing .share-home{width:44px;height:48px}
+  .share-village.gp-playing .share-goods{gap:3px}
+  .share-village.gp-playing .share-good{padding:3px;gap:2px;min-width:42px}
+  .share-village.gp-playing .share-good img{width:20px;height:20px}
+}
+
+@media(min-width:641px) and (max-width:1090px){
+  .share-village.gp-playing:has(.share-house:nth-of-type(7)){grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+.rod-field.gp-playing>.gp-mini::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(98deg,#a7b8c800 10%,#9babbe54 40%,#bdcbdcf2 76%),linear-gradient(180deg,#8da3b8a3,transparent 53%);
+  opacity:var(--mist-level,1);
+}
+.echo-field.gp-playing>.gp-mini::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at center,transparent 49%,#0307119c 100%);
+}

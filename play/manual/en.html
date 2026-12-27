@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chronicles of the Golden Plates — User Guide</title>
+<style>
+:root{--bg:#f6f1e7;--card:#fffdf8;--ink:#2b2117;--sub:#7a6a55;--gold:#a8741a;--line:#e3d6bf}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;word-break:keep-all}
+.wrap{display:grid;grid-template-columns:230px 1fr;gap:0;max-width:1180px;margin:0 auto}
+nav{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:20px 14px;border-right:1px solid var(--line);background:#f3ead8}
+nav b{display:block;color:var(--gold);margin-bottom:6px}nav ol{padding-left:1.1em;margin:0}nav a{color:var(--ink);text-decoration:none}nav a:hover{color:var(--gold)}
+nav .pr{margin-top:14px;width:100%;min-height:44px;border-radius:999px;border:1px solid var(--gold);background:var(--gold);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+main{padding:20px 28px 60px;min-width:0}
+.cover{text-align:center;padding:40px 10px 30px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.cover img{width:120px;height:120px;border-radius:24px;box-shadow:0 8px 30px #0003}
+.cover h1{font-size:2rem;margin:.4em 0 .1em}.cover p{color:var(--sub);margin:.2em 0}
+.ch{padding-top:8px}.ch h2{display:flex;align-items:center;gap:10px;font-size:1.6rem;margin:28px 0 8px;border-bottom:3px solid var(--gold);padding-bottom:6px}
+.ch h2 span{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--gold);color:#fff;font-size:1.2rem}
+.sec{margin:14px 0 22px}.sec h3{font-size:1.15rem;margin:.4em 0;color:#5a3d14}
+.shot{position:relative;margin:10px 0;border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:0 4px 14px #0001}
+.shot img{display:block;width:100%;height:auto}
+.mk{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:#e8452c;color:#fff;font-weight:800;font-size:16px;line-height:30px;text-align:center;box-shadow:0 0 0 3px #fff,0 3px 8px #0006}
+.steps{list-style:none;padding:0;margin:8px 0}.steps li{display:flex;gap:8px;margin:6px 0}.steps .n{color:#e8452c;font-size:1.25rem;line-height:1.4;flex:0 0 auto}
+.list li{margin:4px 0}
+.note{color:var(--sub);font-size:.9rem;border-top:1px solid var(--line);margin-top:40px;padding-top:12px}
+@media (max-width:820px){.wrap{grid-template-columns:1fr}nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:14px 16px 40px}.mk{width:24px;height:24px;line-height:24px;font-size:13px}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12151c;--card:#1b1f2a;--ink:#efe6d2;--sub:#b3a88f;--line:#343a4a}nav{background:#181c26}.sec h3{color:#e9c77d}}
+@page{size:A4;margin:14mm 14mm 16mm}
+@media print{
+  body{background:#fff;font-size:11.5pt}.wrap{display:block}nav{display:none}main{padding:0}
+  .cover{height:250mm;display:flex;flex-direction:column;justify-content:center;border:0;break-after:page}
+  .cover img{width:150px;height:150px}.cover h1{font-size:28pt}
+  .toc-print{display:block!important;break-after:page}.toc-print ol{font-size:14pt;line-height:2.2}
+  .ch{break-before:page}.ch h2{margin-top:0}.shot,.steps li,.sec h3{break-inside:avoid}.sec h3{break-after:avoid}
+  .shot{box-shadow:none}.mk{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-shadow:0 0 0 2px #fff}
+}
+.toc-print{display:none}
+</style></head><body>
+<div class="wrap">
+<nav><b>Contents</b><ol><li><a href="#start">1. Getting started</a></li><li><a href="#title">2. The title screen</a></li><li><a href="#adventure">3. The adventure</a></li><li><a href="#word">4. Scripture games</a></li><li><a href="#together">5. Together</a></li><li><a href="#collection">6. The collection</a></li><li><a href="#life">7. My goals and the weekly report</a></li><li><a href="#settings">8. Settings</a></li><li><a href="#teach">9. For teachers and parents</a></li><li><a href="#faq">10. Questions and answers</a></li></ol><button class="pr" type="button" onclick="window.print()" data-testid="manual-print">🖨 Save as PDF · Print</button></nav>
+<main>
+<div class="cover"><img src="../img/icon-512.png" alt=""><h1>Chronicles of the Golden Plates — User Guide</h1><p>A family adventure through nine eras of the Book of Mormon</p><p>Version 1.1 · November 2026</p><p>https://goldenplates.mathmckay.kr</p></div>
+<div class="toc-print"><h2>Contents</h2><ol><li>Getting started</li><li>The title screen</li><li>The adventure</li><li>Scripture games</li><li>Together</li><li>The collection</li><li>My goals and the weekly report</li><li>Settings</li><li>For teachers and parents</li><li>Questions and answers</li></ol></div>
+
+<section class="ch" id="start"><h2><span>1</span>Getting started</h2>
+<div class="sec"><h3>Where to play</h3>
+<p>Play right away at goldenplates.mathmckay.kr, or install the Windows, macOS or Android app. The apps contain the whole game and work without the internet.</p><p>When installing, you may see “Windows protected your PC”, “unidentified developer” (macOS) or “unknown sources” (Android). This is a free personal app without a company signature. On Windows choose “More info → Run anyway”; on macOS right-click the app and choose “Open”; on Android allow the install.</p>
+
+
+
+</div><div class="sec"><h3>Choose a language</h3>
+
+<figure class="shot"><img src="img/en/language.webp" alt="" loading="lazy"><b class="mk" style="left:24.15%;top:32.06%">1</b></figure>
+<ol class="steps"><li><b class="n">①</b>Tap 한국어 or English. You can change it later in Settings.</li></ol>
+
+</div><div class="sec"><h3>Who is playing and difficulty</h3>
+
+<figure class="shot"><img src="img/en/age.webp" alt="" loading="lazy"><b class="mk" style="left:50.00%;top:39.87%">1</b><b class="mk" style="left:31.04%;top:63.76%">2</b></figure>
+<ol class="steps"><li><b class="n">①</b>Choose child, youth or adult. For children the text is simpler, the games are gentler, and nothing is timed.</li><li><b class="n">②</b>Choose a difficulty (easy, normal, hard). Stars earned on normal and hard give extra light.</li></ol>
+
+</div><div class="sec"><h3>Family profiles</h3>
+<p>If your family shares one device, make a profile for each person (up to 6). Each keeps their own progress, stars, reading, goals, report and save slots.</p>
+<figure class="shot"><img src="img/en/profiles.webp" alt="" loading="lazy"><b class="mk" style="left:21.50%;top:40.56%">1</b><b class="mk" style="left:25.97%;top:33.81%">2</b><b class="mk" style="left:64.25%;top:40.56%">3</b></figure>
+<ol class="steps"><li><b class="n">①</b>Tap a card to switch to that person.</li><li><b class="n">②</b>Use ✏ to change the name and face. Someone who isn’t playing now can be removed (tap twice to confirm).</li><li><b class="n">③</b>Use “Add a person” for more family. A new person keeps the language and starts by choosing an age.</li></ol>
+
+</div>
+</section>
+<section class="ch" id="title"><h2><span>2</span>The title screen</h2>
+<div class="sec"><h3>Title screen</h3>
+
+<figure class="shot"><img src="img/en/title.webp" alt="" loading="lazy"><b class="mk" style="left:14.17%;top:108.88%">1</b><b class="mk" style="left:23.41%;top:94.08%">2</b><b class="mk" style="left:28.87%;top:119.38%">3</b><b class="mk" style="left:28.87%;top:132.69%">4</b><b class="mk" style="left:12.84%;top:17.50%">5</b><b class="mk" style="left:93.46%;top:5.50%">6</b><b class="mk" style="left:87.87%;top:5.50%">7</b></figure>
+<ol class="steps"><li><b class="n">①</b>“Start the adventure” — pick an era and play missions (chapter 3).</li><li><b class="n">②</b>“Today” — your next mission, the daily verse and today’s chapter. Tap to go there; done items get a ✓.</li><li><b class="n">③</b>“Scripture” — scripture games (chapter 4).</li><li><b class="n">④</b>“Together” — games for groups (chapter 5).</li><li><b class="n">⑤</b>Who is playing now (family profile). Tap for “Who’s playing?”</li><li><b class="n">⑥</b>Settings (chapter 8).</li><li><b class="n">⑦</b>❓ — help for the current screen. Try it on any screen.</li></ol>
+
+</div><div class="sec"><h3>Light level</h3>
+<p>Finishing missions, collecting stars, watching history scenes, reading scripture and keeping goals all add “light” and raise your level. Tap the light badge on the title screen to see the next level and rewards (golden card frames, music room, special verses, golden title).</p>
+
+
+
+</div><div class="sec"><h3>First-time guide</h3>
+<p>New players get five speech bubbles on the title screen. Tap “Skip” to close it, or see it again with “Show the guide again” in Settings.</p>
+<figure class="shot"><img src="img/en/tour.webp" alt="" loading="lazy"></figure>
+
+
+</div>
+</section>
+<section class="ch" id="adventure"><h2><span>3</span>The adventure</h2>
+<div class="sec"><h3>Choose an era</h3>
+
+<figure class="shot"><img src="img/en/era.webp" alt="" loading="lazy"><b class="mk" style="left:13.48%;top:51.69%">1</b><b class="mk" style="left:27.02%;top:27.56%">2</b><b class="mk" style="left:18.54%;top:27.56%">3</b><b class="mk" style="left:34.48%;top:27.56%">4</b></figure>
+<ol class="steps"><li><b class="n">①</b>Tap an era on the map or in the list. Any era can be played anytime; the final mission “Burying the Plates” opens after the other eight eras.</li><li><b class="n">②</b>Reading plan — mark the chapters you’ve read (chapter 4).</li><li><b class="n">③</b>Collection — everything you’ve gathered (chapter 6).</li><li><b class="n">④</b>Guide — a one-page plan per era for teachers and parents (chapter 9).</li></ol>
+
+</div><div class="sec"><h3>Choose a person</h3>
+<p>Pick a person from the scriptures or the game to adventure with. Villains can’t be chosen; people who changed their hearts can. Each person levels up separately.</p>
+<figure class="shot"><img src="img/en/hero.webp" alt="" loading="lazy"><b class="mk" style="left:37.08%;top:45.34%">1</b><b class="mk" style="left:88.00%;top:104.76%">2</b></figure>
+<ol class="steps"><li><b class="n">①</b>Tap a card to see a short note and the scripture source.</li><li><b class="n">②</b>“Start” takes you to that era’s missions.</li></ol>
+
+</div><div class="sec"><h3>Talents and faith</h3>
+<p>Each class has one talent. Use it during a mission with the “✦” button at the top. The guardian shields your next mistake, the scribe removes a wrong answer or shows the next piece, the scout lights up what to find, the healer undoes a mistake, the envoy gives the scripture or a hint, and the leader brings a companion or slows time.</p><p>Faith is never used up; it only grows — when you finish missions, make humble choices, finish verse puzzles and see scenes of light. Above 34 and 67 you can use your talent two or three times per mission. Using a talent does not lower your stars; that run simply sets no time record.</p>
+
+
+
+</div><div class="sec"><h3>The heart of the community</h3>
+<p>Your choices move the community through prosperity, pride, hardship, humility and repentance. The colors and the voices around you change. Prosperity gives 10% and repentance 20% more experience; pride slows faith and takes one talent chance; hardship makes timing games a little faster; humility doubles faith and gives one more chance. It never gets harder for children.</p>
+
+
+
+</div><div class="sec"><h3>Mission list</h3>
+<p>Finish all four and a fifth card, “✨ Hidden story”, opens with a lesser-known scripture story and new games (Build the Temple, A Night Without Darkness and more).</p>
+<figure class="shot"><img src="img/en/adventure.webp" alt="" loading="lazy"><b class="mk" style="left:54.51%;top:87.56%">1</b><b class="mk" style="left:8.37%;top:79.81%">2</b></figure>
+<ol class="steps"><li><b class="n">①</b>Each era has four missions in order. Finishing one opens the next.</li><li><b class="n">②</b>Stars (up to ★★★) and ⏱ best times stay on the card. Replaying keeps only your best.</li></ol>
+
+</div><div class="sec"><h3>Story and dialogue</h3>
+
+<figure class="shot"><img src="img/en/talk.webp" alt="" loading="lazy"><b class="mk" style="left:50.00%;top:83.43%">1</b><b class="mk" style="left:83.98%;top:92.87%">2</b></figure>
+<ol class="steps"><li><b class="n">①</b>The speaker’s name. Scripture people speak the scripture text, or lines marked as a paraphrase, with the source in brackets.</li><li><b class="n">②</b>Tap ▸ or the screen for the next line. On a keyboard, press Space or Enter.</li></ol>
+
+</div><div class="sec"><h3>Exploring</h3>
+
+<figure class="shot"><img src="img/en/explore.webp" alt="" loading="lazy"><b class="mk" style="left:47.71%;top:70.50%">1</b></figure>
+<ol class="steps"><li><b class="n">①</b>Tap the glowing spots to collect things or meet people. On hard, the labels are hidden.</li></ol>
+
+</div><div class="sec"><h3>Eighteen kinds of games</h3>
+<p>Nine of the games show a short example the first time you meet them. Press “?” to see it again any time; the clock stops while you watch.</p>
+
+
+<ul class="list"><li>Build the barge — parts in order</li><li>Hidden picture — find what is hidden in the scene</li><li>Voyage and timing — close the hatch when a big wave comes (Space works too)</li><li>Sneaking — move when the guard isn’t looking</li><li>Verse puzzle — put the verse pieces in order</li><li>Liahona — follow the needle, and choose faith over murmuring</li><li>Build the temple — from the bottom row, like the plan</li><li>A night without darkness — tap the signs, leave the clouds</li><li>Gather the flocks — go around the sheep and drive them to the middle (children tap the sheep)</li><li>Turn the tents — every door toward the temple</li><li>Link the clues — match each clue to what it shows</li><li>Scripture-card debate — play the card that truly answers</li><li>Build the fort — share the day’s hands and raise three walls evenly</li><li>Voices in the dark — go toward the voice (earphones help)</li><li>Sharing village — share from a house with plenty to one that lacks</li><li>Memory plate — remember the words and write them in order (Ammaron’s request, the title of liberty)</li><li>Hold to the rod — keep pressing until you reach the tree (or tap to hold)</li><li>Quizzes and choices — the source appears when the answer is shown</li></ul>
+</div><div class="sec"><h3>Mission complete</h3>
+<p>If you leave a mission, the parts you finished are kept. Press “Continue” on the title or adventure screen to go on from there; mistakes and time carry over, and only the game you were in starts again. Changing the difficulty, age or hero starts over. On hard, three mistakes restart the mission. The first time you finish certain missions, a history scene (art with narration) plays once; you can watch it again in the Collection.</p>
+<figure class="shot"><img src="img/en/result.webp" alt="" loading="lazy"><b class="mk" style="left:50.00%;top:18.94%">1</b><b class="mk" style="left:50.00%;top:64.82%">2</b><b class="mk" style="left:54.03%;top:87.31%">3</b></figure>
+<ol class="steps"><li><b class="n">①</b>Stars: fewer mistakes and hints mean more stars (on normal and hard, ★★★ needs none).</li><li><b class="n">②</b>Home evening story card — a question to talk about and something to try this week. “Add to my goals” keeps it (chapter 7).</li><li><b class="n">③</b>Go straight to the next mission.</li></ol>
+
+</div>
+</section>
+<section class="ch" id="word"><h2><span>4</span>Scripture games</h2>
+<div class="sec"><h3>Daily verse · Verse challenge</h3>
+<p>The daily verse is five questions set by the date (everyone gets the same ones that day). Play every day to build a streak.</p><p>The verse challenge is ten questions in a row; a wrong answer ends your streak. Questions come from a pool of 92.</p>
+<figure class="shot"><img src="img/en/challenge.webp" alt="" loading="lazy"></figure>
+
+
+</div><div class="sec"><h3>Memorize scripture</h3>
+
+<figure class="shot"><img src="img/en/memorize.webp" alt="" loading="lazy"><b class="mk" style="left:50.00%;top:39.08%">1</b><b class="mk" style="left:25.18%;top:56.03%">2</b></figure>
+<ol class="steps"><li><b class="n">①</b>Twelve key verses. Level 1 hides a few words, level 2 half, level 3 shows only first letters.</li><li><b class="n">②</b>Tap the word pieces for the blanks in order. Finish all three levels for ●●●.</li></ol>
+
+</div><div class="sec"><h3>Copy a verse</h3>
+
+<figure class="shot"><img src="img/en/copywork.webp" alt="" loading="lazy"><b class="mk" style="left:8.64%;top:30.56%">1</b><b class="mk" style="left:18.67%;top:30.56%">2</b><b class="mk" style="left:54.83%;top:135.20%">3</b></figure>
+<ol class="steps"><li><b class="n">①</b>Print — a tracing sheet with name and date lines. “Print all 12 verses” on the list prints twelve.</li><li><b class="n">②</b>Write on screen — trace with a finger or pen on a tablet and save it as a picture.</li><li><b class="n">③</b>I finished — skips level 1 of memorizing that verse.</li></ol>
+
+</div><div class="sec"><h3>Book order game</h3>
+
+<figure class="shot"><img src="img/en/shelf.webp" alt="" loading="lazy"><b class="mk" style="left:30.47%;top:42.50%">1</b><b class="mk" style="left:32.67%;top:60.38%">2</b></figure>
+<ol class="steps"><li><b class="n">①</b>The gaps on the shelf: 3 books, then 7, then all 15.</li><li><b class="n">②</b>Pick a book below, then tap its gap. Finish stage 3 for the “Bookshelf Master” badge.</li></ol>
+
+</div><div class="sec"><h3>Book of Mormon reading plan</h3>
+
+<figure class="shot"><img src="img/en/reading.webp" alt="" loading="lazy"><b class="mk" style="left:35.21%;top:42.35%">1</b><b class="mk" style="left:22.54%;top:57.10%">2</b><b class="mk" style="left:84.16%;top:50.60%">3</b></figure>
+<ol class="steps"><li><b class="n">①</b>Plan: 1 or 3 chapters a day, or your own pace. It shows when you’ll finish.</li><li><b class="n">②</b>Tap a chapter you’ve read to turn it green (tap again to undo). It also counts your streak.</li><li><b class="n">③</b>📖 Read — opens the next chapter on the Church website (the text isn’t stored in the game).</li></ol>
+
+</div>
+</section>
+<section class="ch" id="together"><h2><span>5</span>Together</h2>
+<div class="sec"><h3>👨‍👩‍👧 Family time</h3>
+<p>Open it from “Together” on the title screen. Choose how many of you there are and an era, and it lays out about 20 minutes together. The leader shows the screen and taps Next. Any step can be skipped; when you finish it appears as “Family time” in the weekly report (stars and progress don’t change).</p>
+
+<ol class="steps"><li><b class="n">①</b>Read a verse (2 min) — the era’s key verse, shown large.</li><li><b class="n">②</b>Hear the story (5 min) — five minutes of the bedtime story, then back.</li><li><b class="n">③</b>Play together (7 min) — “Play for two” for two, “Family quiz show” for three or more, and always the Game yard. Tap “Back to family time” to return.</li><li><b class="n">④</b>Talk (4 min) — take turns answering. “Another question” shows the next.</li><li><b class="n">⑤</b>This week’s promise (2 min) — pick one for My promises.</li></ol>
+
+</div><div class="sec"><h3>Game yard</h3>
+<p>Open it from “Together” on the title screen. Play any game whose mission you have finished, without the story. Choose the difficulty there; the fewest mistakes are kept for each game. Stars and progress do not change, so it works well for a class or a family night.</p>
+
+
+
+</div><div class="sec"><h3>Play for two</h3>
+<p>Two people on one device compete (verses, quiz, waves) or team up (verses, sailing, turning the tents, read and write). Teaming up has no winner; you earn the stars together.</p>
+
+
+
+</div><div class="sec"><h3>Family quiz show</h3>
+<p>Show big questions on one TV, projector or tablet for 2–4 teams. Choose all eras or one.</p>
+<figure class="shot"><img src="img/en/quizshow.webp" alt="" loading="lazy"><b class="mk" style="left:38.09%;top:30.98%">1</b><b class="mk" style="left:50.00%;top:60.42%">2</b><b class="mk" style="left:61.33%;top:92.66%">3</b></figure>
+<ol class="steps"><li><b class="n">①</b>Team scores.</li><li><b class="n">②</b>The host taps “Show answer” to reveal it with its source, then taps the teams that got it right (more than one is fine).</li><li><b class="n">③</b>Next question. Rankings appear at the end.</li></ol>
+
+</div><div class="sec"><h3>Scene maker</h3>
+
+<figure class="shot"><img src="img/en/stickers.webp" alt="" loading="lazy"><b class="mk" style="left:63.28%;top:-15.81%">1</b><b class="mk" style="left:8.01%;top:70.97%">2</b><b class="mk" style="left:54.72%;top:89.66%">3</b></figure>
+<ol class="steps"><li><b class="n">①</b>Pick a background — eras you’ve visited unlock theirs.</li><li><b class="n">②</b>People, things and speech bubbles. People are those you’ve met in missions. Drag to move; make bigger, smaller, flip or remove.</li><li><b class="n">③</b>Save picture — downloads it as an image.</li></ol>
+
+</div><div class="sec"><h3>🌙 Bedtime stories</h3>
+<p>Listen to an era’s story with pictures and voices, no games. Eras you finish get a 🌙.</p>
+<figure class="shot"><img src="img/en/bedtime.webp" alt="" loading="lazy"><b class="mk" style="left:38.47%;top:93.69%">1</b><b class="mk" style="left:45.67%;top:93.69%">2</b><b class="mk" style="left:53.60%;top:93.69%">3</b></figure>
+<ol class="steps"><li><b class="n">①</b>⏸ Pause / ▶ Play</li><li><b class="n">②</b>⏭ Next line</li><li><b class="n">③</b>⏲ Sleep timer — after 10, 20 or 30 minutes the sound fades out and stops.</li></ol>
+
+</div>
+</section>
+<section class="ch" id="collection"><h2><span>6</span>The collection</h2>
+<div class="sec"><h3>Collection tabs</h3>
+<p>Records you’ve gathered, the people codex, achievements (18 badges), history scenes to rewatch, story cards, the record keepers and the word list.</p>
+<figure class="shot"><img src="img/en/collection.webp" alt="" loading="lazy"><b class="mk" style="left:16.95%;top:32.12%">1</b><b class="mk" style="left:43.05%;top:32.12%">2</b><b class="mk" style="left:52.64%;top:32.12%">3</b></figure>
+<ol class="steps"><li><b class="n">①</b>Codex — tap a card for a note and the missions they appear in.</li><li><b class="n">②</b>Story cards — revisit home evening cards and add them to your goals.</li><li><b class="n">③</b>Record keepers — see below.</li></ol>
+
+</div><div class="sec"><h3>The record keepers</h3>
+<p>See the 23 people who passed the record from Nephi to Moroni and to Joseph Smith in 1823. People you’ve met show their faces; tap for a note and the scripture source.</p>
+<figure class="shot"><img src="img/en/lineage.webp" alt="" loading="lazy"><b class="mk" style="left:50.00%;top:69.35%">1</b></figure>
+<ol class="steps"><li><b class="n">①</b>Tap a person to open their note.</li></ol>
+
+</div>
+</section>
+<section class="ch" id="life"><h2><span>7</span>My goals and the weekly report</h2>
+<div class="sec"><h3>My goals</h3>
+<p>Keep up to three “try this week” goals from story cards. Open it with “My Goals” on the title screen.</p>
+<figure class="shot"><img src="img/en/promises.webp" alt="" loading="lazy"><b class="mk" style="left:71.46%;top:36.31%">1</b><b class="mk" style="left:50.00%;top:53.20%">2</b></figure>
+<ol class="steps"><li><b class="n">①</b>When you’ve done it, tap “✓ I did it”, add a line if you like, and record it. Each goal done gives +5 light. You mark it yourself.</li><li><b class="n">②</b>Goals you’ve done stay with the date and your note.</li></ol>
+
+</div><div class="sec"><h3>Weekly report for parents</h3>
+<p>Settings → “Weekly report for parents”. One page with this week’s (Mon–Sun) missions, hidden stories, verses, chapters read, daily streak, goals and goals done, plus all-time totals. The record stays on this device.</p>
+<figure class="shot"><img src="img/en/report.webp" alt="" loading="lazy"><b class="mk" style="left:9.17%;top:30.75%">1</b><b class="mk" style="left:17.61%;top:30.75%">2</b></figure>
+<ol class="steps"><li><b class="n">①</b>Go back a week at a time.</li><li><b class="n">②</b>Print — prints only the report.</li></ol>
+
+</div>
+</section>
+<section class="ch" id="settings"><h2><span>8</span>Settings</h2>
+<div class="sec"><h3>The settings window</h3>
+<p>Language, age, difficulty, sound, ambient sound, reduced motion and high contrast (bolder text and borders) are here too.</p>
+<figure class="shot"><img src="img/en/settings.webp" alt="" loading="lazy"><b class="mk" style="left:50.00%;top:45.62%">1</b><b class="mk" style="left:50.00%;top:52.12%">2</b><b class="mk" style="left:50.00%;top:78.13%">3</b><b class="mk" style="left:50.00%;top:84.62%">4</b></figure>
+<ol class="steps"><li><b class="n">①</b>Text size — normal, large, extra large.</li><li><b class="n">②</b>Voice reading — lines and quizzes read aloud. With auto-advance on, it moves on by itself.</li><li><b class="n">③</b>My save slots — save or load in three slots, a code to move to another device, and restart.</li><li><b class="n">④</b>Weekly report for parents (chapter 7).</li></ol>
+
+</div><div class="sec"><h3>Word help</h3>
+<p>In stories and quizzes, 40 hard words (title of liberty, seer, covenant…) have a dotted underline. Tap one to see a simple meaning and a verse where it appears; the story does not move on. Each word is underlined only the first time in a mission, and you can turn it off with “Word help” in Settings. The Collection’s “Word list” shows them all. The meanings are simple explanations added by the game, drawing on the Church’s Guide to the Scriptures.</p>
+
+
+
+</div><div class="sec"><h3>Playing offline</h3>
+<p>On the website, tap “Download everything” in Settings once to store pictures and sounds so you can play offline. The apps work offline from the start.</p>
+
+
+
+</div>
+</section>
+<section class="ch" id="teach"><h2><span>9</span>For teachers and parents</h2>
+<div class="sec"><h3>The guide</h3>
+<p>The “Guide” on the era screen — one page per era with the story, key verse, questions for each mission, the hidden story and a 15-minute plan. Printing shows only the guide. It’s on the website too.</p>
+<figure class="shot"><img src="img/en/guide.webp" alt="" loading="lazy"><b class="mk" style="left:20.39%;top:41.38%">1</b><b class="mk" style="left:8.64%;top:33.19%">2</b></figure>
+<ol class="steps"><li><b class="n">①</b>Tap an era number to switch.</li><li><b class="n">②</b>Print.</li></ol>
+
+</div><div class="sec"><h3>A 15-minute home evening</h3>
+
+
+
+<ul class="list"><li>Read (3 min) — read the era’s key verse aloud together</li><li>Play (8 min) — one person plays a mission while the others cheer</li><li>Talk (3 min) — use the story card question on the result screen</li><li>This week (1 min) — “Add to my goals”</li></ul>
+</div><div class="sec"><h3>In class or seminary</h3>
+
+
+
+<ul class="list"><li>Family quiz show on the classroom TV — review one era</li><li>Copy-a-verse sheets as homework — “Print all 12 verses”</li><li>The book order game to practice finding scriptures</li><li>A bedtime story as a lesson opener</li></ul>
+</div>
+</section>
+<section class="ch" id="faq"><h2><span>10</span>Questions and answers</h2>
+<div class="sec"><h3>My progress disappeared</h3>
+<p>Progress is stored only in that device’s browser (or app). Clearing browser data can remove it. Save to “My save slots” or make a transfer code to be safe. If you switched family profiles, choose the original person with the name button on the title screen.</p>
+
+
+
+</div><div class="sec"><h3>There’s no sound</h3>
+<p>Check that “Sound” is on in Settings and that your phone isn’t on silent. Browsers can only play sound after you tap the screen once.</p>
+
+
+
+</div><div class="sec"><h3>The text is small or hard to see</h3>
+<p>Try “Text size” and “High contrast” in Settings. Tap an underlined word to see what it means.</p>
+
+
+
+</div><div class="sec"><h3>Too easy or too hard</h3>
+<p>Change the difficulty in Settings. Hard has shorter warnings, shuffled choices, and restarts after three mistakes.</p>
+
+
+
+</div><div class="sec"><h3>Privacy</h3>
+<p>No ads, analytics or sign-in, and no information is collected or sent anywhere. Details: goldenplates.mathmckay.kr/privacy.html · Contact: kimhk35@ajou.ac.kr</p>
+
+
+
+</div>
+</section>
+<p class="note">This game is a personal creative work and is not an official product of The Church of Jesus Christ of Latter-day Saints. Scripture quotations follow the Church’s official texts, and Jesus Christ and God the Father are shown only as light.</p>
+</main></div>
+</body></html>

@@ -1,0 +1,19 @@
+{
+  "id": "/play/",
+  "name": "금판의 연대기 — Chronicles of the Golden Plates",
+  "short_name": "금판의 연대기",
+  "description": "몰몬경 아홉 시대를 여행하며 경전 속 인물과 함께하는 가족 모험 게임. A family adventure through nine eras of the Book of Mormon.",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#05080c",
+  "theme_color": "#172937",
+  "categories": ["education", "games", "kids"],
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
