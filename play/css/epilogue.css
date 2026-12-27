@@ -30,3 +30,9 @@
 .film-finale ul{margin-top:16px;max-height:25dvh}
 @media(max-width:760px){.film-chapters{gap:6px}.film-chapters button{font-size:12px;padding:0 10px}.film-text{min-height:160px}.film-tools button{padding:0 10px}}
 @media(max-height:530px){.film-stage{padding:3px 8px}.film-frame{min-height:100px}.film-tools{position:absolute;top:6px;padding:0 4px;z-index:2}.film-tools span,.film-note,.film-chapters{display:none}.film-tools button:first-of-type{margin-left:auto}.film-text{min-height:0;padding-block:5px}.film-text b,.film-text p{font-size:14px;line-height:1.38}.film-text a{font-size:11px}.film-text p{margin:1px}}
+.film-repair{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.film-repair a{padding:9px 12px;color:#a5e4e0;font-size:14px}
+.film-repair [data-testid=ending-retry]{background:#f7da94;color:#242019;font-weight:750}
+.film-fallback{background:#060e16}
+.film-fallback img{object-fit:contain}
+@media(max-height:660px){.film-stage:has(.film-repair:not([hidden])){justify-content:flex-start}.film-note{margin-top:4px}}

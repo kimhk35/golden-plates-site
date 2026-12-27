@@ -44,9 +44,15 @@
       <span><span class="eyebrow" data-i18n="app.eyebrow"></span><strong data-i18n="app.title"></strong></span>
     </div>
     <div class="head-actions">
-      <span class="tiny-status" data-testid="save-status" id="saveStatus"></span>
-      <button class="ghost-button help-open" type="button" data-testid="help-open" id="helpOpen" hidden>❓</button>
-      <button class="ghost-button" type="button" data-testid="settings-open" id="settingsOpen" data-i18n="settings.open" hidden></button>
+      <span class="tiny-status" role="status" data-testid="save-status" id="saveStatus"></span>
+      <button class="ghost-button help-open" type="button" data-testid="help-open" id="helpOpen" aria-haspopup="dialog" aria-controls="helpDialog" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1Zm0 0v14"/></svg>
+        <span data-ko="도움말" data-en="Help"></span>
+      </button>
+      <button class="ghost-button" type="button" data-testid="settings-open" id="settingsOpen" aria-haspopup="dialog" aria-controls="settingsDialog" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>
+        <span data-i18n="settings.open"></span>
+      </button>
     </div>
   </header>
 
@@ -88,32 +94,49 @@
 </div>
 
 <audio id="bgm" loop preload="none"></audio>
-<dialog id="settingsDialog" class="settings">
-  <h2 data-i18n="settings.title"></h2>
+<dialog id="settingsDialog" class="settings" aria-labelledby="settingsTitle">
+  <header class="prefs-heading">
+    <h2 id="settingsTitle" data-i18n="settings.title"></h2>
+    <button type="button" class="ghost-button" id="settingsClose" data-i18n="settings.close" autofocus></button>
+  </header>
   <div class="settings-actions">
-    <button type="button" class="outline-button" data-testid="settings-language" id="settingsLanguage" data-i18n="settings.language"></button>
-    <button type="button" class="outline-button" data-testid="settings-age" id="settingsAge" data-i18n="settings.age"></button>
-    <button type="button" class="outline-button" data-testid="settings-difficulty" id="settingsDifficulty"></button>
-    <button type="button" class="outline-button" data-testid="settings-sound" id="settingsSound"></button>
-    <button type="button" class="outline-button" data-testid="settings-ambient" id="settingsAmbient"></button>
-    <button type="button" class="outline-button" data-testid="settings-text" id="settingsText"></button>
-    <button type="button" class="outline-button" data-testid="settings-voice" id="settingsVoice"></button>
-    <button type="button" class="outline-button" data-testid="settings-auto" id="settingsAuto"></button>
-    <button type="button" class="outline-button" data-testid="settings-calm" id="settingsCalm"></button>
-    <button type="button" class="outline-button" data-testid="settings-contrast" id="settingsContrast"></button>
-    <button type="button" class="outline-button" data-testid="settings-words" id="settingsWords"></button>
-    <button type="button" class="outline-button" data-testid="settings-saves" id="settingsSaves" data-i18n="settings.saves"></button>
-    <button type="button" class="outline-button" data-testid="settings-report" id="settingsReport" data-i18n="settings.report"></button>
-    <button type="button" class="outline-button" data-testid="settings-tour" id="settingsTour" data-i18n="settings.tour"></button>
-    <button type="button" class="outline-button" data-testid="settings-offline" id="settingsOffline" hidden></button>
-    <button type="button" class="outline-button danger" data-testid="settings-reset" id="settingsReset" data-i18n="settings.reset"></button>
+    <section>
+      <h3 data-ko="게임 진행" data-en="Gameplay"></h3>
+      <button type="button" class="outline-button" data-testid="settings-language" id="settingsLanguage" data-i18n="settings.language"></button>
+      <button type="button" class="outline-button" data-testid="settings-age" id="settingsAge" data-i18n="settings.age"></button>
+      <button type="button" class="outline-button" data-testid="settings-difficulty" id="settingsDifficulty"></button>
+      <button type="button" class="outline-button" data-testid="settings-auto" id="settingsAuto"></button>
+    </section>
+    <section>
+      <h3 data-ko="소리와 더빙" data-en="Sound and voice"></h3>
+      <button type="button" class="outline-button" data-testid="settings-sound" id="settingsSound"></button>
+      <button type="button" class="outline-button" data-testid="settings-ambient" id="settingsAmbient"></button>
+      <button type="button" class="outline-button" data-testid="settings-voice" id="settingsVoice"></button>
+    </section>
+    <section>
+      <h3 data-ko="화면과 글자" data-en="Display and text"></h3>
+      <button type="button" class="outline-button" data-testid="settings-text" id="settingsText"></button>
+      <button type="button" class="outline-button" data-testid="settings-calm" id="settingsCalm"></button>
+      <button type="button" class="outline-button" data-testid="settings-contrast" id="settingsContrast"></button>
+      <button type="button" class="outline-button" data-testid="settings-words" id="settingsWords"></button>
+    </section>
+    <section>
+      <h3 data-ko="저장과 안내" data-en="Saves and guides"></h3>
+      <button type="button" class="outline-button" data-testid="settings-saves" id="settingsSaves" data-i18n="settings.saves"></button>
+      <button type="button" class="outline-button" data-testid="settings-report" id="settingsReport" data-i18n="settings.report"></button>
+      <button type="button" class="outline-button" data-testid="settings-tour" id="settingsTour" data-i18n="settings.tour"></button>
+      <button type="button" class="outline-button" data-testid="settings-offline" id="settingsOffline" hidden></button>
+    </section>
   </div>
-  <button type="button" class="ghost-button" id="settingsClose" data-i18n="settings.close"></button>
+  <button type="button" class="outline-button danger" data-testid="settings-reset" id="settingsReset" data-i18n="settings.reset"></button>
 </dialog>
-<dialog id="helpDialog" class="settings" data-testid="help">
+<dialog id="helpDialog" class="settings" data-testid="help" aria-labelledby="helpTitle">
+  <header class="prefs-heading">
+    <h2 id="helpTitle" data-ko="도움말" data-en="Help"></h2>
+    <button type="button" class="ghost-button" id="helpClose" data-i18n="settings.close" autofocus></button>
+  </header>
   <p id="helpText" data-testid="help-text"></p>
   <button type="button" class="outline-button" id="helpManual" data-testid="help-manual" data-i18n="manual.open"></button>
-  <button type="button" class="ghost-button" id="helpClose" data-i18n="settings.close"></button>
 </dialog>
 </body>
 </html>

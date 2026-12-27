@@ -60,16 +60,13 @@ button.chart-open{
 .chart-cards{gap:6px}
 .chart-cards button{min-height:62px;background:#060f1f6b;padding:.6em .65em}
 .chart-land{
- position:relative;aspect-ratio:1.5;isolation:isolate;
- border-radius:13px;border:2px solid #d7b774;box-shadow:0 0 0 4px #0e1d24,0 12px 30px #0006;
+ position:relative;aspect-ratio:25 / 16;isolation:isolate;background:#17475e;
+ border-radius:11px;box-shadow:0 0 0 2px #d7b774,0 0 0 4px #0e1d24,0 12px 30px #0006;
 }
-.chart-land>img,.chart-land>svg,.chart-land:after{
+.chart-land>img,.chart-land:after{
  position:absolute;inset:0;width:100%;height:100%;border-radius:11px;pointer-events:none;
 }
-.chart-land:after{content:'';box-shadow:inset 0 0 35px #41210cd9;z-index:0}
-.chart-land>svg{fill:none;stroke:#ffdfa0;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:2 6}
-.chart-land .chart-shadow{stroke:#351e0eac;stroke-width:5;stroke-dasharray:none}
-.chart-land .chart-passed{stroke:#90ffdc;stroke-dasharray:none}
+.chart-land:after{content:'';box-shadow:inset 0 0 21px #05152085;z-index:0}
 .chart-land button{
  position:absolute;transform:translate(-50%,-50%);border-radius:100%;z-index:1;
  width:clamp(32px,3.1vw,44px);aspect-ratio:1;display:grid;place-items:center;
@@ -85,7 +82,18 @@ button.chart-open{
  filter:drop-shadow(0 1px 3px #061423)
 }
 .chart-land button[aria-pressed=true] span{color:#341e10;background:#ffd680;box-shadow:0 0 0 2px #251811,0 0 0 5px #ffe09b,0 0 23px 10px #ffcb54a6}
-.chart-map .chart-note{padding:.97em .34em .69em;color:#d2dbd8}
+.chart-regions{display:flex;align-items:center;justify-content:space-around;flex-wrap:wrap;gap:6px 12px;padding:1.15em 0 .42em;font-size:.85em}
+.chart-regions span{display:inline-flex;align-items:center;gap:.43em;white-space:nowrap}
+.chart-regions i{padding:.24em .52em;border-radius:12px;background:#0d1c27;box-shadow:0 0 0 1px var(--edge)}
+.chart-map .chart-note{padding:.38em .34em .79em;color:#d2dbd8;text-align:center;text-wrap:balance;word-break:keep-all}
+.chart-selection{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:54px;margin-bottom:.28em}
+.chart-selection h3{padding:.54em 0;word-break:keep-all}
+.gp-chart button.chart-field-map{
+ display:inline-flex;align-items:center;justify-content:center;flex:none;gap:.45em;min-height:44px;
+ padding:.56em .8em;border:1px solid #80ccbb82;border-radius:10px;
+ background:#103b3c;color:#b2fff1;font-size:.86em;font-weight:750;white-space:nowrap
+}
+.chart-field-map svg{width:1.36em;height:1.36em}
 .chart-route{padding:.82em .94em;border-top:1px solid var(--edge);background:#0b1e26aa;border-radius:0 0 12px 12px}
 .chart-route small:first-child,.chart-goal small{color:var(--brass);font-weight:800}
 .chart-route b{font-size:1.3em;padding:.14em 0}
@@ -110,7 +118,8 @@ button.chart-open{
  .gp-chart[data-view=map] .chart-eras,.gp-chart[data-view=time] .chart-map{display:none}
  .chart-eras h3,.chart-map h3{display:none}
  .chart-body{padding-top:14px}
- .chart-detail h3{padding-top:0}
+ .chart-selection{min-height:44px;margin-bottom:.64em}
+ .chart-selection h3{padding:0}
 }
 @media(max-width:730px){
  .gp-chart{width:100vw;max-height:100dvh;border:0;border-radius:0;margin:auto}
@@ -124,7 +133,7 @@ button.chart-open{
  .chart-land button{width:38px}
 }
 @media(max-width:440px){
- .chart-land{aspect-ratio:1.15}
+ .chart-regions{font-size:.79em;gap:6px 9px}
  .chart-controls button{font-size:.78em;padding:.45em}
  .chart-controls .chart-current{margin-left:0}
 }
