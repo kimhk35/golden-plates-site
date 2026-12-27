@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "kr.mathmckay.goldenplates",
+      "sha256_cert_fingerprints": [
+        "F7:71:F8:40:5A:95:A2:17:29:6C:F1:D1:F2:50:CD:6B:54:85:F0:F4:29:E0:F6:CC:01:07:E5:AF:3F:91:2F:9A"
+      ]
+    }
+  }
+]
