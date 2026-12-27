@@ -134,6 +134,40 @@ h1 {display:table;font-weight:750;font-size:clamp(54px,6.2vw,106px);letter-spaci
 .ghost {background:#0b1829b8;box-shadow:0 4px 0 #0c0e18,0 10px 25px #0003,inset 0 0 0 3px #dbb77914;color:#ffe9b7;border-color:#ddbd7da6}
 .shortcuts {margin:20px 0 0;gap:14px;color:#d8d9d7;font-size:14px}
 .shortcuts a+a:before {content:"";display:block;background:#d1c9aa80;width:1px;height:.78em;margin-right:14px}
+#worldLaunch {
+ color:#f6fffa;border-color:#8bdec6;background:linear-gradient(155deg,#186357,#0b3f46 75%);
+ box-shadow:0 4px 0 #05272d,0 10px 25px #0003,inset 0 0 0 3px #95eed117;
+}
+#worldLaunch svg {color:#ffdd98}
+.world-shelf {padding-block:8px clamp(8px,1vw,16px)}
+.world-callout {
+ position:relative;isolation:isolate;overflow:hidden;display:block;text-decoration:none;
+ border:1px solid #69b7a895;border-radius:12px;background:linear-gradient(135deg,#0b2b35,#071824 41%,#0b3b41);
+}
+.world-callout img {
+ position:absolute;inset:0 0 0 auto;z-index:-1;width:69%;height:100%;object-fit:cover;object-position:50% 49%;
+ mask-image:linear-gradient(90deg,transparent 9%,#0004 20%,#000 37%);transition:transform .6s ease;
+}
+.world-heading {width:47%;padding:clamp(22px,2vw,34px) 2% clamp(22px,2vw,34px) 3%;text-shadow:0 1px 4px #021620}
+.world-kind {display:flex;align-items:center;gap:10px;color:#9be7cf;text-transform:uppercase;letter-spacing:.13em;font-size:12px;font-weight:750}
+.world-kind svg {width:21px;height:21px}
+.world-kind:after {content:'';width:56px;height:1px;background:linear-gradient(90deg,#98dfcba8,transparent)}
+.world-heading h2 {margin-top:6px;font-size:clamp(26px,2.5vw,40px);letter-spacing:-.04em}
+.world-heading p {max-width:27em;margin:8px 0 12px;text-wrap:balance;font-size:clamp(14px,1.12vw,17px);line-height:1.65;color:#d5e5e7}
+.world-cta {display:inline-flex;align-items:center;gap:12px;color:#ffdf9f;font-weight:750}
+.world-cta svg {transform:rotate(180deg);stroke-width:2}
+.world-callout:is(:hover,:focus-visible) {border-color:var(--gold)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+ .world-callout:hover img {transform:scale(1.04)}
+}
+@media(max-width:740px) {
+ .world-callout {padding-top:clamp(114px,34vw,188px)}
+ .world-callout img {width:100%;height:calc(100% - 110px);object-position:50% 41%;mask-image:linear-gradient(#000 42%,transparent 92%)}
+ .world-heading {width:100%;padding:0 18px 18px}
+ .world-heading h2 {font-size:clamp(23px,5.6vw,30px)}
+ .world-heading p {max-width:none;margin:6px 0 10px}
+ .world-cta {font-size:14px}
+}
 .lamp-shelf {padding-block:8px clamp(24px,3vw,44px)}
 .lamp-callout {
  position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:center;
@@ -281,7 +315,7 @@ dialog::backdrop {background:#020810e6;}
  :lang(en) h1 {font-size:clamp(35px,9vw,50px)}
  .in p {max-width:27em;margin:10px auto 22px;font-size:15px;line-height:1.75;text-wrap:balance}
  .btn {padding:12px 15px;gap:7px;min-height:51px;font-size:16px;flex:1}
- .actions {max-width:420px;margin:auto;gap:10px}
+ .actions {max-width:530px;margin:auto;gap:10px}
  .shortcuts {font-size:13px;gap:10px;flex-wrap:wrap;margin-top:14px}
  .shortcuts a+a:before {margin-right:10px}
  .shortcuts a {min-height:39px}
@@ -302,6 +336,27 @@ dialog::backdrop {background:#020810e6;}
  #help {font-size:14px}
  .viewer-head {gap:6px}
  .viewer small {font-size:12px}
+}
+@media(min-width:761px) and (max-width:1200px) {
+ .actions {gap:10px}
+ .actions .btn {padding-inline:clamp(12px,calc(3vw - 10px),24px);gap:8px;font-size:16px}
+}
+@media(min-width:591px) and (max-width:760px) {
+ .actions .btn {flex:auto}
+}
+@media(max-width:590px),(min-width:761px) and (max-width:940px) {
+ .actions {max-width:420px}
+ .actions #inspect {flex:1 0 100%;min-height:44px;margin-top:4px;padding:6px;font-size:14px;background:none;border:0;box-shadow:none}
+ #inspect:before,#inspect:after {content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,#ebc98e75);margin-right:6px}
+ #inspect:after {transform:rotate(180deg);margin:0 0 0 6px}
+ .shortcuts {margin-top:0}
+}
+@media(min-width:761px) and (max-width:940px) {
+ .actions {width:44vw}
+ .actions .btn {flex:1}
+ .shortcuts {font-size:13px;gap:9px}
+ .shortcuts a+a:before {margin-right:9px}
+ .hero #watch {left:75%;top:81%}
 }
 @media(max-width:490px) {
  .feat {grid-template-columns:1fr;gap:18px}
