@@ -45,6 +45,21 @@
  </button>
 </header>
 <main>
+ <section class="lamp-shelf wrap" aria-labelledby="lampTitle">
+  <a class="lamp-callout" id="lampLaunch" href="play/#lantern">
+   <img src="play/img/lamp-room.webp" alt="" width="1672" height="941" loading="lazy" decoding="async">
+   <div class="lamp-heading">
+    <span data-t="lampKind">창작 외전</span>
+    <h2 id="lampTitle" data-t="lampTitle">아홉 번째 등불</h2>
+   </div>
+   <div class="lamp-totals">
+    <span data-t="lampStories">이야기 <b>9</b>편</span>
+    <span data-t="lampClues">단서 <b>27</b>개</span>
+    <span data-t="lampEndings">결말 <b>36</b>가지</span>
+   </div>
+   <span class="lamp-cta"><span data-t="lampStart">외전 시작</span><svg aria-hidden="true"><use href="#left"/></svg></span>
+  </a>
+ </section>
  <section class="gallery wrap" id="gallery" aria-labelledby="gallery-title">
   <div class="gallery-heading">
    <h2 id="gallery-title" data-t="galTitle">그림으로 만나는 아홉 시대</h2>
@@ -159,6 +174,8 @@
 <script>
 // 첫 화면 영어판: 브라우저 언어가 한국어가 아니면 영어, 단추로 바꾸면 기억한다(이 기기에만)
 const EN = {
+  lampKind: 'Original fiction', lampTitle: 'The Ninth Lamp', lampStart: 'Start the story',
+  lampStories: '<b>9</b> stories', lampClues: '<b>27</b> clues', lampEndings: '<b>36</b> endings',
   watch: 'Watch 3D intro', filmTitle: 'Chronicles of the Golden Plates',
   gallery: 'Artwork', galTitle: 'Nine eras in pictures', get: 'Get the app', inspect: 'View plates in 3D',
   kicker: 'A BOOK OF MORMON ADVENTURE', turn: 'Auto-rotate', flip: 'Reverse', reset: 'Reset',
@@ -195,6 +212,7 @@ function setLang(l) {
   document.querySelectorAll('[data-t]').forEach((el) => { if (T[el.dataset.t] != null) el.innerHTML = T[el.dataset.t]; });
   document.documentElement.lang = l;
   document.getElementById('manual').href = l === 'en' ? 'manual/en.html' : 'manual/ko.html';
+  document.getElementById('lampLaunch').href = l === 'en' ? 'play/#lantern-en' : 'play/#lantern';
   document.dispatchEvent(new Event('languagechange'));
   document.title = l === 'en' ? EN.title : '금판의 연대기';
   document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
